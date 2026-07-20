@@ -3,9 +3,12 @@ import { useState } from 'react';
 export const TarjetaAlumno = ({
   id,
   nombre,
+  apellido,
   grado,
   seccion,
   onSeleccionarAlumno,
+  onEditarAlumno,
+
 }) => {
   const [matriculaActiva, setMatriculaActiva] = useState(true);
 
@@ -13,7 +16,7 @@ export const TarjetaAlumno = ({
 
   return (
     <div>
-      <h2>Nombre: {nombre}</h2>
+      <h2>Nombre completo: {nombre} {apellido}</h2>
 
       <p>
         Grado: {grado} / Seccion: {seccion}

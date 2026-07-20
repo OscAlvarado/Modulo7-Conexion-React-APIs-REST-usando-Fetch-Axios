@@ -1,0 +1,316 @@
+.contenedor {
+  --color-primary: #1e5aa8;
+  --color-primary-dark: #163f78;
+  --color-secondary: #0f766e;
+  --color-heading: #102a43;
+  --color-text: #334155;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-surface: #ffffff;
+  --color-background: #f4f7fb;
+
+  width: min(100% - 2rem, 76rem);
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  box-sizing: border-box;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid #dbe5f0;
+  border-top: 4px solid var(--color-primary);
+  border-radius: 1rem;
+  box-shadow: 0 12px 32px rgb(16 42 67 / 7%);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+.titulo {
+  margin: 0 0 1.25rem;
+  color: var(--color-heading);
+  font-size: clamp(1.35rem, 5vw, 1.75rem);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.titulo::after {
+  display: block;
+  width: 3rem;
+  height: 0.2rem;
+  margin-top: 0.65rem;
+  background: var(--color-secondary);
+  border-radius: 999px;
+  content: '';
+}
+
+.controles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.inputBusqueda,
+.selectFiltro {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.7rem 0.9rem;
+  box-sizing: border-box;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.625rem;
+  outline: none;
+  font-size: 0.9375rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.inputBusqueda::placeholder {
+  color: #94a3b8;
+}
+
+.selectFiltro {
+  cursor: pointer;
+}
+
+.inputBusqueda:hover,
+.selectFiltro:hover {
+  border-color: #cbd5e1;
+  background-color: var(--color-background);
+}
+
+.inputBusqueda:focus,
+.selectFiltro:focus {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 3px rgb(29 78 216 / 12%);
+}
+
+.contador {
+  margin: 0.875rem 0 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.contenedor [role='alert'] {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.875rem;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.lista > * {
+  min-width: 0;
+  padding: 1.125rem;
+  background: var(--color-surface);
+  border: 1px solid #dbe5f0;
+  border-top: 3px solid #9fbfe5;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.lista > *:hover {
+  transform: translateY(-2px);
+  border-color: #9fbfe5;
+  border-top-color: var(--color-primary);
+  box-shadow: 0 10px 24px rgb(15 23 42 / 8%);
+}
+
+.lista h2 {
+  margin: 0 0 0.875rem;
+  color: var(--color-heading);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.lista p {
+  margin: 0.5rem 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.lista button {
+  min-height: 2.25rem;
+  margin: 0.625rem 0.35rem 0 0;
+  padding: 0.45rem 0.7rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.lista button:hover {
+  color: var(--color-primary-dark);
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.lista button:nth-of-type(2) {
+  color: #ffffff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.lista button:nth-of-type(2):hover {
+  color: #ffffff;
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.lista button:nth-of-type(3) {
+  color: var(--color-secondary);
+  background: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+.lista button:nth-of-type(3):hover {
+  color: #115e59;
+  background: #ccfbf1;
+  border-color: #5eead4;
+}
+
+.lista button[class*='estadoActivo'] {
+  color: #9f1239;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.lista button[class*='estadoActivo']:hover {
+  color: #881337;
+  background: #ffe4e6;
+  border-color: #fda4af;
+}
+
+.lista button[class*='estadoInactivo'] {
+  color: #166534;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.lista button[class*='estadoInactivo']:hover {
+  color: #14532d;
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.lista button:focus-visible,
+.btnPagina:focus-visible {
+  outline: 3px solid rgb(59 130 246 / 28%);
+  outline-offset: 2px;
+}
+
+.paginacion {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 1.5rem;
+  padding: 0.25rem 0 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.btnPagina {
+  flex: 0 0 auto;
+  min-width: 2.4rem;
+  min-height: 2.4rem;
+  padding: 0.45rem 0.7rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.btnPagina:hover:not(:disabled) {
+  color: var(--color-primary-dark);
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.btnPagina:disabled {
+  color: #94a3b8;
+  background: var(--color-background);
+  cursor: not-allowed;
+}
+
+.btnActivo,
+.btnActivo:hover:not(:disabled) {
+  color: #ffffff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 10px rgb(29 78 216 / 20%);
+}
+
+@media (min-width: 40rem) {
+  .contenedor {
+    margin-block: 2rem;
+    padding: 1.5rem;
+  }
+
+  .controles {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem);
+  }
+
+  .lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .paginacion {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 64rem) {
+  .contenedor {
+    padding: 2rem;
+  }
+
+  .lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inputBusqueda,
+  .selectFiltro,
+  .lista > *,
+  .lista button,
+  .btnPagina {
+    transition: none;
+  }
+
+  .lista > *:hover {
+    transform: none;
+  }
+}

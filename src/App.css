@@ -1,0 +1,11 @@
+.app-main {
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+}
+
+@media (min-width: 48rem) {
+  .app-main {
+    padding-top: 2rem;
+  }
+}

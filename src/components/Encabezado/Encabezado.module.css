@@ -1,0 +1,127 @@
+.encabezado {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  color: #ffffff;
+  background: linear-gradient(120deg, #102a43 0%, #163f78 68%, #1d4ed8 130%);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  box-shadow: 0 5px 20px rgb(16 42 67 / 14%);
+}
+
+.contenido {
+  display: flex;
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+  padding: 0.9rem 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marca,
+.usuario {
+  display: flex;
+  align-items: center;
+}
+
+.marca {
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+.logotipo {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #102a43;
+  background: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: inset 0 0 0 1px rgb(16 42 67 / 8%);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.marca h1 {
+  margin: 0;
+  overflow: hidden;
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marca p {
+  display: none;
+  margin: 0.2rem 0 0;
+  color: #cbd8e6;
+  font-size: 0.75rem;
+}
+
+.usuario {
+  flex: 0 0 auto;
+  gap: 0.6rem;
+}
+
+.avatar {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  color: #ffffff;
+  background: rgb(255 255 255 / 14%);
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.datosUsuario {
+  display: none;
+  flex-direction: column;
+}
+
+.datosUsuario span {
+  color: #cbd8e6;
+  font-size: 0.68rem;
+}
+
+.datosUsuario strong {
+  max-width: 10rem;
+  overflow: hidden;
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cerrarSesion {
+  min-height: 2.4rem;
+  padding: 0.55rem 0.75rem;
+  color: #ffffff;
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 0.55rem;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 650;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.cerrarSesion:hover {
+  background: rgb(255 255 255 / 18%);
+  border-color: rgb(255 255 255 / 40%);
+}
+
+@media (min-width: 40rem) {
+  .marca p,
+  .avatar,
+  .datosUsuario {
+    display: flex;
+  }
+
+  .cerrarSesion {
+    margin-left: 0.35rem;
+    padding-inline: 0.9rem;
+  }
+}

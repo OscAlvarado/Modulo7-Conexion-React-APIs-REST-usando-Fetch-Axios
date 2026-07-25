@@ -1,20 +1,60 @@
 .tarjeta {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 16px;
+  display: flex;
+  min-height: 15.5rem;
+  padding: 1.15rem;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-top: 3px solid #9fbfe5;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgb(16 42 67 / 5%);
 }
 
 .nombre {
-  font-size: 1.1rem;
-  font-weight: 600;
+  margin: 0 0 0.7rem;
+  color: #102a43;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.tarjeta p {
+  margin: 0.35rem 0;
+  color: #627d98;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.tarjeta button {
+  min-height: 2.25rem;
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.tarjeta button:nth-of-type(2) {
+  margin-top: auto;
+  color: #ffffff;
+  background: #1d4ed8;
+}
+
+.tarjeta button:nth-of-type(3) {
+  color: #0f766e;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
 }
 
 .estadoActivo {
-  color: red;
-  font-weight: 600;
+  color: #9f1239;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
 }
 
 .estadoInactivo {
-  color: green;
-  font-weight: 600;
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
 }

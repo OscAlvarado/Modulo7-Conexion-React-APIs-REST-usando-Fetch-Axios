@@ -1,0 +1,71 @@
+.pagina {
+  width: 100%;
+}
+
+.barraAcciones {
+  display: flex;
+  margin-bottom: 1.25rem;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.seccion {
+  color: #1d4ed8;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.barraAcciones h2 {
+  margin: 0.3rem 0 0;
+  color: #102a43;
+  font-size: clamp(1.45rem, 5vw, 1.9rem);
+  letter-spacing: -0.03em;
+}
+
+.barraAcciones p {
+  margin: 0.35rem 0 0;
+  color: #627d98;
+  font-size: 0.86rem;
+}
+
+.botonNuevo {
+  display: inline-flex;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: #ffffff;
+  background: #1d4ed8;
+  border-radius: 0.6rem;
+  box-shadow: 0 7px 16px rgb(29 78 216 / 18%);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.botonNuevo:hover {
+  color: #ffffff;
+  background: #1e40af;
+  transform: translateY(-1px);
+}
+
+.botonNuevo span {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+@media (min-width: 40rem) {
+  .barraAcciones {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .botonNuevo {
+    flex: 0 0 auto;
+  }
+}

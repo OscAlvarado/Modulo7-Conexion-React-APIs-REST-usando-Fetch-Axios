@@ -7,8 +7,6 @@ export const TarjetaAlumno = ({
   grado,
   seccion,
   onSeleccionarAlumno,
-  onEditarAlumno,
-
 }) => {
   const [matriculaActiva, setMatriculaActiva] = useState(true);
 

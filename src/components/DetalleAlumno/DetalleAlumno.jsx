@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { obtenerAlumnoPorId } from '../../services/alumnosService.js';
+import styles from './DetalleAlumno.module.css';
 
 export const DetalleAlumno = ({ idAlumno, onCerrar }) => {
   const [alumno, setAlumno] = useState(null);
@@ -19,18 +20,35 @@ export const DetalleAlumno = ({ idAlumno, onCerrar }) => {
   }, [idAlumno]);
 
   return (
-    <div>
-      <h2>Detalle del alumno</h2>
+    <section className={styles.contenedor}>
+      <div className={styles.encabezadoDetalle}>
+        <span className={styles.avatar} aria-hidden='true'>
+          {alumno?.nombre?.charAt(0)?.toUpperCase() ?? 'A'}
+        </span>
+        <div>
+          <span className={styles.etiqueta}>Expediente académico</span>
+          <h2>Detalle del alumno</h2>
+        </div>
+      </div>
 
-      <p>
-        Nombre: {alumno?.nombre} {alumno?.apellido}
-      </p>
+      <dl className={styles.datos}>
+        <div>
+          <dt>Nombre completo</dt>
+          <dd>{alumno?.nombre} {alumno?.apellido}</dd>
+        </div>
 
-      <p>Grado: {alumno?.grado}</p>
+        <div>
+          <dt>Grado</dt>
+          <dd>{alumno?.grado}</dd>
+        </div>
 
-      <p>Seccion: {alumno?.seccion}</p>
+        <div>
+          <dt>Sección</dt>
+          <dd>{alumno?.seccion}</dd>
+        </div>
+      </dl>
 
-      <button onClick={onCerrar}>Cerrar detalle</button>
-    </div>
+      <button className={styles.botonVolver} onClick={onCerrar}>Volver al listado</button>
+    </section>
   );
 };

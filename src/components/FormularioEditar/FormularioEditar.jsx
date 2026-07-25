@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { actualizarAlumno } from '../../services/alumnosService';
 import { manejarError } from '../../utils/manejarError';
 import { validarCampos } from '../../utils/validarCampos';
+import styles from '../FormularioCrear/FormularioCrear.module.css';
 
 const estadoInicial = {
   nombre: '',
@@ -47,68 +48,78 @@ export const FormularioEditar = ({ alumnoEditar, onGuardado, onCancelar }) => {
       onGuardado();
     } catch (error) {
       console.error('Error al momento de guardar un alumno');
-      manejarError(error);
+      setErrores({ general: manejarError(error) });
     }
   };
 
   return (
-    <div>
-      <h2>Actualizar alumno</h2>
+    <section className={styles.contenedor}>
+      <div className={styles.encabezadoFormulario}>
+        <span className={styles.etiqueta}>Editar registro</span>
+        <h2>Actualizar alumno</h2>
+        <p>Modifica la información académica del estudiante.</p>
+      </div>
 
-      <div>
-        <label>Nombre</label>
+      {errores.general && <p className={styles.alerta} role='alert'>{errores.general}</p>}
+
+      <div className={styles.cuadricula}>
+      <div className={styles.campo}>
+        <label htmlFor='nombre'>Nombre</label>
         <input
+          id='nombre'
           type='text'
           name='nombre'
-          value={campos.nombre}
+          value={campos.nombre ?? ''}
           onChange={handleChange}
-          placeholder='Ej: Vic'
+          placeholder='Ej: Oscar'
         />
 
-        {errores.nombre && <p>{errores.nombre}</p>}
+        {errores.nombre && <p className={styles.errorCampo}>{errores.nombre}</p>}
       </div>
 
-      <div>
-        <label>Apellido</label>
+      <div className={styles.campo}>
+        <label htmlFor='apellido'>Apellido</label>
         <input
+          id='apellido'
           type='text'
           name='apellido'
-          value={campos.apellido}
+          value={campos.apellido ?? ''}
           onChange={handleChange}
-          placeholder='Ej: Flores'
+          placeholder='Ej: Alvarado'
         />
 
-        {errores.apellido && <p>{errores.apellido}</p>}
+        {errores.apellido && <p className={styles.errorCampo}>{errores.apellido}</p>}
       </div>
 
-      <div>
-        <label>Grado</label>
-        <select name='grado' value={campos.grado} onChange={handleChange}>
-          <option>Selecciona un grado</option>
+      <div className={styles.campo}>
+        <label htmlFor='grado'>Grado</label>
+        <select id='grado' name='grado' value={campos.grado ?? ''} onChange={handleChange}>
+          <option value='' disabled>Selecciona un grado</option>
           <option value='7to'>7to</option>
           <option value='8to'>8to</option>
           <option value='9to'>9to</option>
         </select>
 
-        {errores.grado && <p>{errores.grado}</p>}
+        {errores.grado && <p className={styles.errorCampo}>{errores.grado}</p>}
       </div>
 
-      <div>
-        <label>Seccion</label>
-        <select name='seccion' value={campos.seccion} onChange={handleChange}>
-          <option>Selecciona una seccion</option>
+      <div className={styles.campo}>
+        <label htmlFor='seccion'>Sección</label>
+        <select id='seccion' name='seccion' value={campos.seccion ?? ''} onChange={handleChange}>
+          <option value='' disabled>Selecciona una sección</option>
           <option value='A'>A</option>
           <option value='B'>B</option>
         </select>
 
-        {errores.seccion && <p>{errores.seccion}</p>}
+        {errores.seccion && <p className={styles.errorCampo}>{errores.seccion}</p>}
+      </div>
       </div>
 
-      <div>
-        <button onClick={handleGuardar}>Actualizar alumno</button>
+      <div className={styles.acciones}>
+        <button className={styles.botonPrimario} onClick={handleGuardar}>Guardar cambios</button>
 
-        <button onClick={onCancelar}>Cancelar</button>
+        <button className={styles.botonSecundario} onClick={onCancelar}>Cancelar</button>
       </div>
-    </div>
+    </section>
   );
 };

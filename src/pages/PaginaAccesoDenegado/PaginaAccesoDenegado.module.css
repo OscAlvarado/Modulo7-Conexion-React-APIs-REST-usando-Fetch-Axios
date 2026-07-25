@@ -1,0 +1,62 @@
+.contenedor {
+  width: min(100%, 35rem);
+  margin: 2rem auto;
+  padding: 2rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-top: 4px solid #e11d48;
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px rgb(16 42 67 / 8%);
+  text-align: center;
+}
+
+.icono {
+  display: grid;
+  width: 3.6rem;
+  height: 3.6rem;
+  margin: 0 auto 1rem;
+  place-items: center;
+  color: #be123c;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.etiqueta {
+  color: #be123c;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contenedor h2 {
+  margin: 0.35rem 0 0;
+  color: #102a43;
+  font-size: 1.65rem;
+}
+
+.contenedor p {
+  max-width: 27rem;
+  margin: 0.75rem auto 1.5rem;
+  color: #627d98;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.contenedor button {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  color: #ffffff;
+  background: #1d4ed8;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.contenedor button:hover {
+  background: #1e40af;
+}
